@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# OS
+.DS_Store
+Thumbs.db
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+# Regenerated raw outputs (not tracked)
+**/prompt*_alpha*.txt
+**/execution_cases/
+**/logs/

@@ -1,0 +1,1630 @@
+[
+  {
+    "case": "p12_fs_base",
+    "application": "pimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p12_fs_fine",
+    "application": "pimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p15_fs_base",
+    "application": "buoyantBoussinesqSimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p15_fs_fine",
+    "application": "buoyantBoussinesqSimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p15_zs_pacd",
+    "application": "buoyantBoussinesqSimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p20_fs_base",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p20_fs_fine",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p20_zs_pacd",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": false,
+        "foam_parse": false,
+        "error": "file missing"
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p21_fs_base",
+    "application": "interFoAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p21_fs_fine",
+    "application": "interFoAM",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p21_zs_base",
+    "application": "",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": false,
+        "foam_parse": false,
+        "error": "file missing"
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p21_zs_pacd",
+    "application": "",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": false,
+        "foam_parse": false,
+        "error": "file missing"
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": false,
+        "foam_parse": false,
+        "error": "file missing"
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p22_fs_base",
+    "application": "interFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p22_fs_fine",
+    "application": "interFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p2_fs_base",
+    "application": "pimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p2_fs_fine",
+    "application": "pimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p2_zs_pacd",
+    "application": "simpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p30_fs_base",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p30_fs_fine",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p30_zs_pacd",
+    "application": "buoyantPimpleFOAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p31_fs_base",
+    "application": "rhoCentralFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p31_fs_fine",
+    "application": "rhoCentralFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p31_zs_pacd",
+    "application": "rhoSimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p34_fs_base",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p34_fs_fine",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p34_zs_pacd",
+    "application": "buoyantPimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p37_fs_base",
+    "application": "compressibleInterFoAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p37_fs_fine",
+    "application": "compressibleInterFoAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p37_zs_pacd",
+    "application": "",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p43_fs_base",
+    "application": "rhoPimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p43_fs_fine",
+    "application": "rhoPimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p44_fs_base",
+    "application": "interPhaseChangeFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p44_fs_fine",
+    "application": "interPhaseChangeFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p4_fs_base",
+    "application": "interFoAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p4_fs_fine",
+    "application": "interFoAM",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p4_zs_pacd",
+    "application": "interFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p7_fs_base",
+    "application": "simpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p7_fs_fine",
+    "application": "simpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p7_zs_base",
+    "application": "simpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p7_zs_pacd",
+    "application": "",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p9_fs_base",
+    "application": "pimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p9_fs_fine",
+    "application": "pimpleFoam",
+    "system_all_ok": true,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p9_zs_base",
+    "application": "pimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function virtual Foam::Istream& Foam::ISstream::read(Foam::word&)     in file db/IOstreams/Sstreams/ISstream.C at line 439.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "case": "p9_zs_pacd",
+    "application": "pimpleFoam",
+    "system_all_ok": false,
+    "files": [
+      {
+        "file": "system/controlDict",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSchemes",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "system/fvSolution",
+        "exists": true,
+        "foam_parse": false,
+        "error": "     From function void Foam::primitiveEntry::readEntry(const Foam::dictionary&, Foam::Istream&)     in file db/dictionary/primitiveEntry/primitiveEntryIO.C at line 168.  FOAM exiting "
+      },
+      {
+        "file": "constant/transportProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      },
+      {
+        "file": "constant/turbulenceProperties",
+        "exists": true,
+        "foam_parse": true,
+        "error": null
+      }
+    ]
+  }
+]

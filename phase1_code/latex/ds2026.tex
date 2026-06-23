@@ -1,0 +1,427 @@
+% ============================================================
+% Physics-Aware Evaluation of LLM-Generated OpenFOAM Configurations
+% DS 2026 submission -- Springer LNCS format, single-blind, <= 15 pages
+% ============================================================
+\documentclass[runningheads,a4paper]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{marvosym}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,calc}
+
+\definecolor{navyblue}{RGB}{0,63,125}
+\definecolor{accentblue}{RGB}{70,130,180}
+\definecolor{qigorange}{RGB}{230,126,34}
+\definecolor{verylightblue}{RGB}{240,245,250}
+\definecolor{labelgray}{RGB}{245,245,245}
+\definecolor{darkgray}{RGB}{60,60,60}
+
+% allow long monospace identifiers to break across lines
+\newcommand{\tcode}[1]{\texttt{\small #1}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\hbadness=10000 \hfuzz=2pt
+
+\begin{document}
+
+\title{Physics-Aware Evaluation of LLM-Generated OpenFOAM Configurations: Structural Validity Is Not Enough}
+\titlerunning{Structural Validity Is Not Enough}
+
+\author{El Mustapha Mansouri\,\Letter}
+\authorrunning{E.\,M. Mansouri}
+
+\institute{Institute of Science Tokyo, Tokyo, Japan \\
+\email{mansouri.e.2224@m.isct.ac.jp}}
+
+\maketitle
+
+\begin{abstract}
+Large language models are increasingly used to generate configuration files for scientific software, yet how to tell whether a generated configuration is genuinely \emph{correct}, and not merely well-formed, remains an open problem; current practice judges it almost entirely by static syntactic and structural checks. We probe how far those static checks can be trusted using OpenFOAM, a widely used computational fluid dynamics (CFD) framework whose simulations are specified through plain-text dictionary files, on a benchmark of 46 prompts across 13 solver families. Under static evaluation the picture is encouraging: few-shot prompting raises structural validity to 96\% and a heuristic physics-aware checker to roughly 74\%, suggesting that the task is nearly solved. Execution tells the opposite story. When we execute these high-scoring configurations in OpenFOAM Foundation~v11 on a stratified held-out subset of 15 prompts (44 prompt-condition cases), not one succeeds: raw execution success is 0\%, including for the few-shot outputs that pass 96\% of structural and 80\% of parser checks. The failures are concentrated and explainable: more than half trace to two version-specific schema requirements, an explicit \tcode{wallDist} sub-dictionary and a unified \tcode{PIMPLE} block, that static evaluators were never designed to detect and that current models have not internalised. Because this gap is schema drift across software versions rather than an inability to configure CFD, it is repairable: a deterministic, version-aware repair cascade lifts few-shot generation to 93\% execution success, with 64\% of cases needing only schema-compatibility edits. The lesson is that evaluating LLM-generated scientific configurations demands execution-based validation, because high static scores, and even physics-aware ones, routinely certify outputs that no solver will accept.
+
+\keywords{LLM code generation \and Scientific computing \and Evaluation \and Execution validation \and Computational fluid dynamics \and OpenFOAM.}
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Large language models (LLMs) have become competent programmers~\cite{chen2021codex,nijkamp2022codegen,li2023starcoder}, and a natural next step is to let them set up scientific computations rather than only write general-purpose code. Computational fluid dynamics (CFD) is a representative and demanding case. The widely used open-source solver suite OpenFOAM~\cite{jasak2007openfoam,weller1998tensorial} drives every simulation from a small set of plain-text \emph{dictionary} files---chiefly \tcode{controlDict}, \tcode{fvSchemes}, and \tcode{fvSolution}---that together fix the solver, the discretisation schemes, the linear solvers, and the time-stepping strategy. Generating these files automatically is appealing because it could lower a steep expertise barrier. It also raises a question that is easy to ask and surprisingly hard to answer: when an LLM produces such a configuration, how do we know it is \emph{correct}?
+
+For ordinary code, correctness is settled empirically, by running test cases~\cite{chen2021codex,austin2021program}. A solver configuration has no test suite. It has exactly one consumer that matters---the solver---which either reads the configuration and runs, or rejects it. Yet in practice generated configurations are seldom run during evaluation; they are judged \emph{statically}, by checking that the syntax is well-formed, that the expected keywords and blocks are present, and, with more domain effort, that the chosen schemes and algorithms are sensible for the physical problem. Static checks are fast, reproducible, and capture much of what makes a configuration good. But they are only \emph{proxies} for the property that ultimately decides usefulness: that the target solver will accept the file and run it. Nothing in a static check guarantees that the proxy and the target agree, and a configuration can be complete, well-formed, and physically reasonable on paper yet be rejected the instant a real solver tries to read it. The natural way to learn whether this happens, and how often, is to run the generated configurations and see---which is exactly what static evaluation never does.
+
+This paper measures the gap between how good generated configurations \emph{look} and whether they actually \emph{run}, and explains what drives it. We study the question concretely on OpenFOAM: we assemble a benchmark of CFD problems of graded difficulty, score generated configurations with a two-tier static evaluator (first structural validity, then solver-conditional, physics-aware consistency), and then execute a held-out subset of these configurations in a current OpenFOAM release (Foundation~v11) and record what happens. The contrast is stark: configurations that the static evaluators rate as nearly deployment-ready fail to run almost without exception. The cause is neither broken syntax nor poor physics but \emph{schema drift}---the solver's configuration format has changed between software versions, and models trained largely on older material produce files that were valid in earlier releases and are rejected by the current one. Because the gap is a matter of version compatibility rather than competence, a small, deterministic, version-aware post-processing step recovers most of the lost execution success, which suggests framing reliable autonomous configuration as generation followed by version-aware repair.
+
+In summary, we contribute: (i)~a benchmark for OpenFOAM dictionary generation spanning 46~problems and 13~solver families (Sect.~\ref{sec:benchmark}); (ii)~a two-tier static evaluation framework that separates structural validity from a heuristic, solver-conditional physics check (Sect.~\ref{sec:eval}); (iii)~an execution-based validation protocol that exposes a severe static-to-execution gap, with a taxonomy showing that two version-specific schema requirements explain most failures (Sect.~\ref{sec:execution}); and (iv)~a deterministic repair cascade that recovers the bulk of execution success and points to a hybrid generate-then-repair architecture (Sect.~\ref{sec:repair}). Our overarching message is methodological: evaluating LLM-generated scientific configurations requires execution-based validation, because static scores---even physics-aware ones---routinely certify outputs that no solver will accept.
+
+
+% ============================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Code generation and its evaluation.} Transformer language models generate code competently, from general-purpose~\cite{chen2021codex,nijkamp2022codegen,li2023starcoder} to instruction-tuned variants~\cite{touvron2023llama,grattafiori2024llama3}, and are typically evaluated by functional correctness on test cases~\cite{chen2021codex,austin2021program} or by syntactic/structural metrics. Scientific configuration code must satisfy constraints beyond syntactic validity, and---as we show---beyond test-free static checks as well.
+
+\paragraph{Contrastive decoding.} Contrastive decoding~\cite{li2022contrastive} improves generation by penalising tokens favoured by a weaker ``amateur'' model, on the intuition that the amateur captures generic continuations while the expert supplies task-specific preference. Related controllable-generation methods include DExperts~\cite{liu2021dexperts} and proxy tuning~\cite{liu2024tuning}. We adapt contrastive decoding to scientific configuration generation with a syntax-aware mask that protects structural tokens (Sect.~\ref{sec:methods}).
+
+\paragraph{LLMs for scientific computing.} Neural methods have been applied to equation solving~\cite{drori2022neural} and PDE surrogate modelling~\cite{brandstetter2022message}, but systematic evaluation of LLM-generated CFD configurations against an actual solver remains largely unexplored. OpenFOAM, with over 80 solver applications and a dictionary-based configuration system, is a well-defined and demanding target for structured generation.
+
+% ============================================================
+\section{The OpenFOAM Dictionary Generation Benchmark}
+\label{sec:benchmark}
+
+\paragraph{Task.} Given a natural-language description of a CFD problem (geometry, flow conditions, physical regime, target solver), the model must generate the contents of three OpenFOAM system dictionaries: \tcode{controlDict} (solver application, time-stepping, run/output control), \tcode{fvSchemes} (temporal, gradient, divergence, Laplacian, interpolation, and surface-normal-gradient schemes), and \tcode{fvSolution} (linear solvers, the pressure-velocity coupling algorithm---\tcode{SIMPLE}, \tcode{PISO}, or \tcode{PIMPLE}---and corrector and relaxation settings). Each output must include a valid \tcode{FoamFile} header and use OpenFOAM's whitespace-delimited syntax.
+
+\paragraph{Prompts and coverage.} We construct 46 prompts organised into 11 difficulty tiers (Table~\ref{tab:tiers}), progressing from a laminar lid-driven cavity through turbulent and multiphase problems to compressible, buoyancy-coupled, cavitating, and hypersonic configurations. The benchmark covers 13 solver applications across four regimes: incompressible (\tcode{icoFoam}, \tcode{pisoFoam}, \tcode{simpleFoam}, \tcode{pimpleFoam}), multiphase (\tcode{interFoam}, \tcode{interPhaseChangeFoam}, \tcode{compressibleInterFoam}), buoyancy (\tcode{buoyantBoussinesqSimpleFoam}, \tcode{buoyantPimpleFoam}), and compressible (\tcode{rhoSimpleFoam}, \tcode{rhoPimpleFoam}, \tcode{rhoCentralFoam}, \tcode{sonicFoam}). Each solver has distinct requirements for coupling algorithm, time-stepping, and discretisation, making the benchmark a test of both code generation and domain knowledge.
+
+\begin{table}[t]
+\centering
+\caption{Benchmark difficulty tiers; $n$ is the number of prompts per tier.}
+\label{tab:tiers}
+\small
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{$n$} & \textbf{Description} \\
+\midrule
+easy / medium / hard & 1\,/\,2\,/\,3 & Lid-driven cavity; backward-facing step, turbulent pipe; natural convection, dam break, cylinder wake \\
+new & 5 & New solver/geometry combinations \\
+extreme1--7 & $5\times7$ & Conjugate heat transfer, compressible nozzle, stratified flow, supersonic wedge, shock tube, underexpanded jet, hypersonic, cavitation, transonic buffet, \ldots \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Two-Tier Static Evaluation}
+\label{sec:eval}
+
+We evaluate generated outputs with two static tiers applied to the three dictionary files (Fig.~\ref{fig:eval-framework}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1cm,
+    block/.style={rectangle, fill=navyblue, text=white, thick, minimum height=0.85cm, minimum width=2.0cm, align=center, rounded corners=6pt, font=\small},
+    lightblock/.style={rectangle, fill=accentblue, text=white, thick, minimum height=0.75cm, minimum width=2.4cm, align=center, rounded corners=6pt, font=\scriptsize},
+    orangeblock/.style={rectangle, fill=qigorange, text=white, thick, minimum height=0.85cm, minimum width=1.8cm, align=center, rounded corners=6pt, font=\small},
+    labelbox/.style={rectangle, fill=labelgray, text=darkgray, minimum height=0.45cm, align=center, rounded corners=3pt, font=\scriptsize},
+    dictbox/.style={rectangle, fill=navyblue, text=white, thick, minimum height=0.65cm, minimum width=1.6cm, align=center, rounded corners=6pt, font=\scriptsize\ttfamily},
+    arrow/.style={-{Stealth[length=3.5mm, width=2.5mm]}, line width=1.2pt, navyblue},
+    lightarrow/.style={-{Stealth[length=3.5mm, width=2.5mm]}, line width=1.2pt, accentblue},
+    orangearrow/.style={-{Stealth[length=3.5mm, width=2.5mm]}, line width=1.2pt, qigorange},
+  ]
+  \node[block, minimum width=2.2cm, minimum height=1.0cm] at (0,0) (gen) {Generated\\[-1pt]Output};
+  \node[dictbox] at (4.0, 3.0) (cd) {controlDict};
+  \node[dictbox] at (4.0, 2.2) (fs) {fvSchemes};
+  \node[dictbox] at (4.0, 1.4) (fv) {fvSolution};
+  \node[lightblock] at (7.5, 3.0) (c1) {Headers, keywords, $\Delta t{>}0$};
+  \node[lightblock] at (7.5, 2.2) (c2) {6 sub-dicts, ddt valid};
+  \node[lightblock] at (7.5, 1.4) (c3) {Solvers, algorithm, tol};
+  \node[orangeblock, minimum width=1.8cm] at (10.8, 2.2) (s1) {$S_\mathrm{struct}$\\[-2pt]{\scriptsize ${\sim}$50 checks}};
+  \draw[arrow] (cd) -- (c1);
+  \draw[arrow] (fs) -- (c2);
+  \draw[arrow] (fv) -- (c3);
+  \draw[lightarrow] (c1.east) -- (s1.north west);
+  \draw[lightarrow] (c2.east) -- (s1.west);
+  \draw[lightarrow] (c3.east) -- (s1.south west);
+  \node[diamond, draw=navyblue, thick, fill=qigorange, text=white, minimum size=0.9cm, inner sep=0pt, font=\scriptsize, align=center] at (4.0, -2.2) (gate) {Solver\\[-1pt]Type};
+  \node[lightblock, fill=accentblue] at (7.5, -1.4) (p1) {Time-stepping, ddt match};
+  \node[lightblock, fill=accentblue] at (7.5, -2.2) (p2) {Turbulence, bounded divs};
+  \node[lightblock, fill=accentblue] at (7.5, -3.0) (p3) {Algorithm, p\_rgh, correctors};
+  \node[orangeblock, minimum width=1.8cm] at (10.8, -2.2) (s2) {$S_\mathrm{phys}$\\[-2pt]{\scriptsize ${\sim}$18 checks}};
+  \draw[orangearrow] (gate) -- (p1);
+  \draw[orangearrow] (gate) -- (p2);
+  \draw[orangearrow] (gate) -- (p3);
+  \draw[lightarrow] (p1.east) -- (s2.north west);
+  \draw[lightarrow] (p2.east) -- (s2.west);
+  \draw[lightarrow] (p3.east) -- (s2.south west);
+  \node[block, minimum width=2.0cm, minimum height=0.9cm] at (13.5, 0) (sc) {$S_\mathrm{combined}$};
+  \draw[arrow] (s1.east) -- (sc.north west);
+  \draw[arrow] (s2.east) -- (sc.south west);
+  \draw[arrow] (gen.east) -- ++(0.5,0) |- (cd.west);
+  \draw[arrow] (gen.east) -- ++(0.5,0) |- (fs.west);
+  \draw[arrow] (gen.east) -- ++(0.5,0) |- (fv.west);
+  \draw[arrow] (gen.east) -- ++(0.5,0) |- (gate.west);
+  \begin{scope}[on background layer]
+    \node[fill=verylightblue, draw=accentblue, dashed, rounded corners=8pt, inner sep=0pt,
+          minimum width=9.6cm, minimum height=2.6cm] at (7.4, 2.2) {};
+    \node[fill=verylightblue, draw=qigorange, dashed, rounded corners=8pt, inner sep=0pt,
+          minimum width=9.6cm, minimum height=2.6cm] at (7.4, -2.2) {};
+  \end{scope}
+  \node[labelbox, text=navyblue, font=\scriptsize\bfseries] at (7.4, 3.9) {Tier 1: Structural Checks};
+  \node[labelbox, text=qigorange, font=\scriptsize\bfseries] at (7.4, -0.5) {Tier 2: Physics-Aware Checks};
+  \node[font=\tiny\itshape, text=darkgray, below=0.15cm of gate] {conditional};
+\end{tikzpicture}%
+}
+\caption{Two-tier static evaluation. Tier~1 applies $\sim$50 structural checks (headers, syntax, required keywords) to each dictionary; Tier~2 conditionally activates $\sim$18 heuristic physics-consistency checks based on the expected solver, catching domain errors invisible to structural validation. Both combine into $S_\mathrm{combined}$.}
+\label{fig:eval-framework}
+\end{figure}
+
+\paragraph{Tier~1: structural ($\sim$50 checks).} Boolean rules covering \tcode{FoamFile} header correctness; syntax (brace balance, absence of assignment operators and markdown fences); required \tcode{controlDict} keywords and a positive, reasonable $\Delta t$; the six required \tcode{fvSchemes} sub-dictionaries with a valid temporal scheme; and a \tcode{fvSolution} \tcode{solvers} block with a coupling algorithm, valid linear-solver names, and tolerance/relaxation entries. The structural score is the fraction of checks passed, $S_\mathrm{struct}=100\,n_\mathrm{pass}/n_\mathrm{total}$.
+
+\paragraph{Tier~2: heuristic physics-aware ($\sim$18 checks).} Solver-conditional rules activated by the expected solver application, e.g.\ steady solvers must use \tcode{steadyState} and SIMPLE with relaxation; transient solvers must include \tcode{adjustTimeStep}, \tcode{maxCo}, and \tcode{nCorrectors} (PIMPLE also \tcode{nOuterCorrectors}); turbulence requires \tcode{div(phi,k)} and \tcode{div(phi,omega)}/\tcode{(phi,epsilon)} schemes; multiphase requires \tcode{div(phi,alpha)} and \tcode{nAlphaSubCycles}; buoyancy solvers require the modified pressure \tcode{p\_rgh}; compressible requires energy and (for density-based solvers) flux schemes. We report $S_\mathrm{phys}$ analogously.
+
+We stress that Tier~2 is a \emph{heuristic domain-consistency checker}, not a verifier of physical correctness. A high physics score indicates the absence of common, recognisable domain mistakes; it does not establish numerical stability, well-posedness, or valid CFD results, all of which require running the simulation. We use ``physics-aware'' in this restricted, checklist sense throughout. As Sect.~\ref{sec:execution} shows, configurations that pass both tiers can still fail universally at runtime, which motivates the execution layer.
+
+Tables report three scores per configuration: the \emph{structural} score from the Tier-1 evaluator alone (which we label \emph{v1}), and, from the full evaluator that adds the Tier-2 checks (\emph{v2}), both a structural and a physics score. The gap between the v2 structural and v2 physics scores isolates the domain errors that structural checking alone misses.
+
+% ============================================================
+\section{Generation and Contrastive Decoding}
+\label{sec:methods}
+
+\paragraph{Models and decoding.} The primary expert is Llama-3.1-8B-Instruct~\cite{grattafiori2024llama3}, quantised to 4-bit NormalFloat4 (NF4)~\cite{dettmers2023qlora}; the amateur for contrastive decoding is Llama-3.2-1B (4-bit), which shares the expert's tokenizer. For a replication study we additionally use Qwen2.5-Coder-7B / 1.5B-Instruct~\cite{hui2024qwen25coder}. Generation uses nucleus sampling ($\tau{=}0.6$, top-$p{=}0.9$, repetition penalty $1.1$, max 4096 tokens) with a fixed seed. The unit of generation is a single \emph{(prompt, condition)} pair: each prompt is decoded once per condition, and scores aggregate over the 46 prompts within a condition. We evaluate zero-shot and few-shot prompting; the few-shot prompt prepends two worked examples (a laminar \tcode{icoFoam} cavity and a turbulent \tcode{simpleFoam} step). Throughout, we label the four conditions \textbf{ZS-Base}, \textbf{ZS-PACD}, \textbf{FS-Base}, and \textbf{FS-PACD} (zero- or few-shot prompting, with base or PACD decoding).
+
+\paragraph{Proxy-augmented contrastive decoding (PACD).} At each step, PACD contrasts expert and amateur distributions but restricts the penalty to domain-relevant tokens. Let $\mathbf{z}_\mathrm{exp},\mathbf{z}_\mathrm{ama}\in\mathbb{R}^V$ be the logits and $\alpha\ge 0$ the contrastive strength. We first form an adaptive plausibility set
+\begin{equation}
+\label{eq:vhead}
+\mathcal{V}_{\mathrm{head}}=\{\,j: p_{\mathrm{exp},j}\ge \alpha_{\max}\cdot\textstyle\max_k p_{\mathrm{exp},k}\,\},\quad \alpha_{\max}=0.1,
+\end{equation}
+with $p_\mathrm{exp}=\mathrm{softmax}(\mathbf{z}_\mathrm{exp})$, setting tokens outside $\mathcal{V}_\mathrm{head}$ to $-\infty$. Let $\mathcal{M}$ be a predefined set ($\sim$200 IDs) of \emph{physical keyword} tokens (solver names, schemes, field variables, boundary types, control parameters). Scores are
+\begin{equation}
+\label{eq:contrastive}
+s_j=
+\begin{cases}
+\log p_{\mathrm{exp},j}-\alpha\log p_{\mathrm{ama},j}, & j\in\mathcal{V}_\mathrm{head}\cap\mathcal{M},\\
+\log p_{\mathrm{exp},j}, & j\in\mathcal{V}_\mathrm{head}\setminus\mathcal{M},\\
+-\infty, & \text{otherwise.}
+\end{cases}
+\end{equation}
+The syntax mask confines the penalty to domain content and leaves structural tokens (braces, semicolons, headers, whitespace) unpenalised, so PACD can steer physics without degrading format (Fig.~\ref{fig:pacd-pipeline}). For Qwen, a 128-token embedding-padding mismatch is handled by padding amateur logits with $-\infty$; these slots receive negligible expert probability and are not in $\mathcal{M}$, so they never enter Eq.~\eqref{eq:contrastive} and cannot produce an unbounded boost. We sweep $\alpha$; \emph{best fixed} and \emph{oracle} (per-prompt) $\alpha$ are post-hoc upper bounds selected on the benchmark, and are labelled as such.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 1.0cm,
+    block/.style={rectangle, fill=navyblue, text=white, thick, minimum height=0.9cm, minimum width=2.3cm, align=center, rounded corners=6pt, font=\small},
+    lightblock/.style={rectangle, fill=accentblue, text=white, thick, minimum height=0.9cm, minimum width=2.3cm, align=center, rounded corners=6pt, font=\small},
+    orangeblock/.style={rectangle, fill=qigorange, text=white, thick, minimum height=0.9cm, minimum width=2.5cm, align=center, rounded corners=6pt, font=\small},
+    arrow/.style={-{Stealth[length=3mm, width=2mm]}, line width=1.1pt, navyblue},
+    lightarrow/.style={-{Stealth[length=3mm, width=2mm]}, line width=1.1pt, accentblue},
+    orangearrow/.style={-{Stealth[length=3mm, width=2mm]}, line width=1.1pt, qigorange},
+  ]
+  \node[block, minimum width=2.6cm] (prompt) {Input Prompt};
+  \node[block, below left=0.9cm and 1.2cm of prompt] (expert) {Expert LLM\\[-2pt]\scriptsize Llama-3.1-8B};
+  \node[block, below right=0.9cm and 1.2cm of prompt] (amateur) {Amateur LLM\\[-2pt]\scriptsize Llama-3.2-1B};
+  \node[lightblock, below=0.7cm of expert] (exp_logits) {$\mathbf{z}_\mathrm{exp}$\\[-2pt]\scriptsize Expert logits};
+  \node[lightblock, below=0.7cm of amateur] (ama_logits) {$\mathbf{z}_\mathrm{ama}$\\[-2pt]\scriptsize Amateur logits};
+  \node[orangeblock, below=0.7cm of exp_logits, minimum width=2.5cm] (plaus) {Plausibility\\[-2pt] Filter ($\mathcal{V}_\mathrm{head}$)};
+  \node[lightblock, right=1.3cm of plaus, minimum width=2.5cm] (syntax) {Syntax Mask\\[-2pt] ($\mathcal{M}$)};
+  \node[orangeblock, below=0.9cm of $(plaus)!0.5!(syntax)$, minimum width=3.7cm] (contrast) {Contrastive Scoring\\[-2pt]\scriptsize $s_j = \log p_{\mathrm{exp},j} - \alpha \log p_{\mathrm{ama},j}$};
+  \node[block, below=0.7cm of contrast, minimum width=2.8cm] (output) {Next Token $\hat{y}$};
+  \draw[arrow] (prompt) -- (expert);
+  \draw[arrow] (prompt) -- (amateur);
+  \draw[arrow] (expert) -- (exp_logits);
+  \draw[arrow] (amateur) -- (ama_logits);
+  \draw[arrow] (exp_logits) -- (plaus);
+  \draw[lightarrow] (ama_logits) |- (contrast);
+  \draw[orangearrow] (plaus) -- (contrast);
+  \draw[lightarrow] (syntax) -- (contrast);
+  \draw[arrow] (contrast) -- (output);
+  \begin{scope}[on background layer]
+    \node[draw=accentblue, dashed, rounded corners=8pt, inner sep=8pt,
+          fill=verylightblue, fit=(expert)(amateur)] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{PACD decoding. At each step both expert and amateur process the prompt; expert logits are filtered by the adaptive plausibility constraint $\mathcal{V}_\mathrm{head}$, and the syntax mask $\mathcal{M}$ selects domain-relevant tokens for the contrastive penalty while structural tokens pass through unpenalised.}
+\label{fig:pacd-pipeline}
+\end{figure}
+
+% ============================================================
+\section{Static Results: An Encouraging Picture}
+\label{sec:static}
+
+\paragraph{Few-shot prompting dominates structure.} Moving from zero-shot to few-shot raises the average structural score from 44.8\% to 96.0\%, a gain of 51.2 percentage points (pp), without changing the model or decoding (Table~\ref{tab:static}); under the v2 evaluator, the few-shot baseline reaches 98.1\% structural. Zero-shot failures are systematic (markdown fences, YAML-formatted output, missing blocks, invented keywords), and two in-context examples remove almost all of them: a task-conditioning problem, not a capacity problem.
+
+\paragraph{Physics checks reveal hidden errors.} Structural scoring badly overestimates few-shot quality: the few-shot baseline scores 98.1\% structural but only 73.6\% physics, exposing $\sim$25\,pp of domain errors invisible to structural validation (Fig.~\ref{fig:overall}; most often missing \tcode{nCorrectors}, \tcode{nOuterCorrectors}, \tcode{adjustTimeStep}, wrong coupling algorithm, or absent \tcode{p\_rgh}). None of these reduce the structural score.
+
+\paragraph{PACD helps weak zero-shot baselines.} In zero-shot, PACD raises structure from 44.8\% to 60.5\% (best fixed $\alpha{=}0.5$, $+15.8$\,pp, $p<0.001$) and physics from 7.7\% to 29.9\% ($\alpha{=}0.7$, $+22.2$\,pp, $p<0.001$; Fig.~\ref{fig:zsalpha}), with the largest gains for rare compressible and buoyant solver families. Under few-shot prompting, where the expert distribution is already concentrated, PACD adds at most $\sim$1\,pp. Crucially, every number in this section is a \emph{pre-execution} static score.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig1_overall.pdf}
+\caption{Static scores across all configurations. The gap between v2 structural and v2 physics bars is the $\sim$25\,pp of domain errors that structural checks miss.}
+\label{fig:overall}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig2_zs_alpha.pdf}
+\caption{Zero-shot PACD $\alpha$ sweep: structural (v1) peaks at $\alpha{=}0.5$, physics (v2) at $\alpha{=}0.7$. The dashed line is the post-hoc per-prompt oracle (an upper bound); baseline at $\alpha{=}0$.}
+\label{fig:zsalpha}
+\end{minipage}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Static evaluation (\% of checks passed), averaged over 46 prompts. PACD columns use the post-hoc best fixed $\alpha$ on the benchmark and are upper bounds, not deployable gains.}
+\label{tab:static}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{v1 structural} & \textbf{v2 structural} & \textbf{v2 physics} \\
+\midrule
+ZS-Base & 44.8 & 44.9 & 7.7 \\
+ZS-PACD & 60.5 & 61.9 & 29.9 \\
+FS-Base & 96.0 & 98.1 & 73.6 \\
+FS-PACD & 96.1 & 98.1 & 74.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Replication: prompt and model dominate PACD.} A same-budget replication (12 conditions: 2 model pairs $\times$ 3 shot counts $\times$ 2 decodings, $\alpha$ \emph{frozen} from the Llama runs, 552 generations across both pairs) confirms that PACD generalises in direction but not magnitude (Table~\ref{tab:replication}). Its zero-shot effect is significant for the weak Llama baseline ($+18.8$\,pp, $p<0.001$, 95\% CI $[11.4,26.3]$) but not for the stronger Qwen baseline ($+3.7$\,pp, $p{=}0.65$), and is negligible under few-shot prompting for both. By contrast, the prompt effect (0$\to$4 shot under base decoding) averages $+64.8$\,pp, against an average PACD effect of $+4.0$\,pp---a $16\times$ ratio---and Qwen's zero-shot base (43.5\%) already exceeds Llama's zero-shot PACD (24.3\%). Prompt design and model choice, not inference-time decoding, are the levers that move static physics quality.
+
+\begin{table}[t]
+\centering
+\caption{Replication: v2 physics scores (\%) and the PACD effect ($\Delta=$ PACD $-$ base) across model families and shot counts. $^{\ast\ast\ast}p<0.001$; all other $\Delta$ are not significant.}
+\label{tab:replication}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Model} & \textbf{Shots} & \textbf{Base} & \textbf{PACD} & $\Delta_\mathrm{PACD}$ \\
+\midrule
+Llama & 0 & 5.5  & 24.3 & $+18.8^{\ast\ast\ast}$ \\
+Llama & 2 & 75.5 & 74.3 & $-1.2$ \\
+Llama & 4 & 87.4 & 87.9 & $+0.5$ \\
+Qwen  & 0 & 43.5 & 47.2 & $+3.7$ \\
+Qwen  & 2 & 78.1 & 79.8 & $+1.8$ \\
+Qwen  & 4 & 91.3 & 91.6 & $+0.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Execution-Based Validation}
+\label{sec:execution}
+
+The static results suggest few-shot generation is nearly a solved problem. To test whether these scores translate to usability, we executed generated configurations in OpenFOAM Foundation~v11 on an HPC cluster (RHEL~9, GCC~11.4.1, OpenMPI~5.0.2).
+
+\paragraph{Protocol, unit, and denominators.} A \emph{case} is one (prompt, condition) pair: the single generated configuration for that prompt and condition, executed end-to-end. Execution is run on a stratified held-out subset of 15 prompts spanning 9 solvers and all four families; we use a subset rather than the full benchmark because each case requires a hand-verified scaffold and manual triage of solver logs, and the subset is fixed in advance and identical across all repair protocols, so the comparisons below are within-subset and unbiased by protocol. The two few-shot conditions yield $n{=}15$ each; the two zero-shot conditions are restricted to extractable generations (ZS-PACD $n{=}11$, ZS-Base $n{=}3$), for 44 cases. Unequal zero-shot denominators are a direct consequence of zero-shot extractability and are reported in every table.
+
+\paragraph{Model files vs.\ harness scaffold.} The model generates \emph{only} the three system dictionaries. To make a runnable case, the harness supplies a fixed, solver-appropriate scaffold that is \emph{identical} across conditions and protocols: a synthetic $10\times10\times10$ \tcode{blockMeshDict}, the \tcode{constant/} property files, and the \tcode{0/} boundary/initial fields. Because the scaffold is constant, any difference in outcome is attributable to the model-generated \tcode{system/} files. In particular, whether OpenFOAM's mesh generator \tcode{blockMesh} runs is not a test of a model-generated mesh: the \tcode{blockMeshDict} is supplied, so \tcode{blockMesh} success only reflects whether the model's \tcode{controlDict} parses, which \tcode{blockMesh} must read. Execution uses the unified \tcode{foamRun} dispatcher of v11~\cite{openfoam2023v11}.
+
+\paragraph{Raw execution: 0\% everywhere.} Here \emph{raw} means the model output is run unmodified, with only the shared scaffold attached (the repair protocols of Sect.~\ref{sec:repair} are layered on later). No raw output, from any condition, completes a run. The contrast bites hardest exactly where it matters: the two few-shot conditions ($n{=}15$ each, 30 cases) produce the highest-scoring, most deployment-ready-looking outputs, and \emph{every one} fails; the zero-shot conditions add further corroboration. In the few-shot conditions the \tcode{system/} files parse cleanly enough that \tcode{blockMesh} runs for 14--15 of 15 cases (29 of 44 across all conditions), but every one then fails at \tcode{foamRun} initialisation. Zero-shot outputs fail earlier, at the mesh stage, because the model emits markdown- or YAML-formatted \tcode{controlDict} content the parser cannot read. The transition from 80\% acceptance by OpenFOAM's dictionary parser \tcode{foamDictionary} to 0\% raw execution (Table~\ref{tab:funnel}) is the central finding: \tcode{foamDictionary} validates syntax only and cannot detect the missing sub-dictionaries that the solver requires at runtime.
+
+\begin{table}[t]
+\centering
+\caption{Evidence funnel: static metrics overestimate execution readiness at every stage. Rows are success rates (\%) on the executed subset; ``+repair'' rows apply the protocols of Sect.~\ref{sec:repair} to the same files.}
+\label{tab:funnel}
+\small
+{\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Validation layer} & \textbf{ZS-Base} & \textbf{ZS-PACD} & \textbf{FS-Base} & \textbf{FS-PACD} \\
+\midrule
+Cases executed ($n$)         & 3 & 11 & 15 & 15 \\
+\midrule
+Static structural (v1)       & 44.8 & 60.5 & 96.0 & 96.1 \\
+Static physics (v2)          & 7.7  & 29.9 & 73.6 & 74.7 \\
+Parser acceptance (\tcode{foamDictionary}) & 0 & 9 & 80 & 80 \\
+Raw execution                & 0 & 0 & 0 & 0 \\
+\midrule
+\quad +\,compatibility repair & 0 & 0  & 53 & 67 \\
+\quad +\,full repair          & 0 & 18 & 93 & 80 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_funnel.pdf}
+\caption{Evidence funnel. Despite 96\% structural validity and 80\% parser acceptance, raw execution success is 0\% across all four conditions on the executed subset; the dashed line separates static metrics (left) from execution-based validation (right), and the compatibility-only and full-repair stages progressively recover execution success.}
+\label{fig:funnel}
+\end{figure}
+
+\paragraph{Failure taxonomy.} Table~\ref{tab:taxonomy} classifies the 44 raw failures. The two dominant classes, \tcode{wallDist} undefined (27\%) and legacy \tcode{PIMPLE} blocks (25\%), account for 52\% of all failures, and both are version-specific requirements of OpenFOAM~v11: (i)~v11 requires an explicit \tcode{wallDist\{\}} sub-dictionary in \tcode{fvSchemes} for solvers using wall-distance-dependent turbulence models, where older versions computed it automatically~\cite{openfoam2023v11}; and (ii)~the \tcode{foamRun} dispatcher expects all pressure-velocity coupling under a single \tcode{PIMPLE} block, whereas older versions used separate \tcode{SIMPLE}/\tcode{PISO}/\tcode{PIMPLE} blocks~\cite{openfoam2023v11guide}. Each class is evidenced by the verbatim solver error in the released logs. These outcomes are consistent with an underrepresentation of v11-specific schema patterns in the models' training data: both families we tested emitted configurations matching older OpenFOAM conventions. We can verify that the generated conventions are valid in earlier releases but rejected by v11; we cannot inspect any model's training corpus, so we frame this as apparent underrepresentation rather than a claim that the v11 schema was never seen.
+
+\begin{table}[t]
+\centering
+\caption{Failure taxonomy for raw (no-repair) execution, $n=44$. The two dominant, version-specific classes account for 52\% of failures.}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{@{}lrp{6.6cm}@{}}
+\toprule
+\textbf{Failure class} & \textbf{Count} & \textbf{Description} \\
+\midrule
+\tcode{wallDist} undefined        & 12 & Missing \tcode{wallDist\{\}} in \tcode{fvSchemes} (v11) \\
+\tcode{PIMPLE} undefined          & 11 & Legacy \tcode{SIMPLE}/\tcode{PISO} block, not unified \tcode{PIMPLE} \\
+Mesh parameter lookup             & 8  & Undefined geometric parameters used at mesh stage \\
+No \tcode{controlDict} / app      & 4  & Output not extractable as OpenFOAM dictionaries \\
+\tcode{ill-defined} entry         & 3  & Malformed dictionary entries \\
+\tcode{invalid first} character   & 2  & Non-ASCII or markup characters in files \\
+Other                             & 4  & EOF in scheme dict, \tcode{nHat} lookup, segfault \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{A Deterministic Repair Cascade}
+\label{sec:repair}
+
+Given universal raw failure, we ask whether the outputs are \emph{fundamentally} broken or merely missing schema elements that can be deterministically repaired. We define three nested protocols applied to the same extracted files (Algorithm~\ref{alg:repair}). \textbf{Raw} uses the output as-is on the scaffold. \textbf{Compatibility-only} applies four deterministic v11 schema fixes with no content invention: \tcode{wallDist\{\}} injection for turbulent solvers, legacy-to-unified \tcode{PIMPLE} conversion, Volume-of-Fluid (VoF) solver entries (\tcode{pcorr}, \tcode{alpha.water}) for multiphase cases, and removal of invalid \tcode{bounded} usage. \textbf{Full repair} adds a Stage-0 sanitiser (strips non-ASCII/markdown, normalises solver-name case, rebalances braces), missing \tcode{.*Final}/\tcode{smoother} solver entries, and template-based filling of missing or invalid scheme entries. Every repair is deterministic and idempotent, keyed only on the declared solver and patterns in the output; no repair consults the runtime log, so the cascade cannot ``learn'' a passing configuration.
+
+\begin{algorithm}[t]
+\caption{Deterministic repair cascade (per case)}
+\label{alg:repair}
+\small
+\begin{algorithmic}[1]
+\Require Model files $\{$\tcode{controlDict},\,\tcode{fvSchemes},\,\tcode{fvSolution}$\}$, solver $s$, protocol $P\in\{$raw,\,compat,\,full$\}$
+\If{$P=$ full}\Comment{Stage 0: sanitiser}
+  \State strip non-ASCII/markdown; normalise solver-name case; rebalance \tcode{fvSolution} braces
+\EndIf
+\If{$P\in\{$compat,\,full$\}$}\Comment{v11 schema fixes}
+  \If{$s$ turbulent} inject \tcode{wallDist\{\}} into \tcode{fvSchemes}\EndIf
+  \State convert legacy \tcode{SIMPLE}/\tcode{PISO} blocks to a unified \tcode{PIMPLE} block
+  \If{$s$ VoF/multiphase} add \tcode{pcorr}, \tcode{alpha.water} solver entries\EndIf
+  \State remove \tcode{bounded} used outside \tcode{divSchemes}
+\EndIf
+\If{$P=$ full}\Comment{content repair}
+  \State add \tcode{.*Final}/\tcode{smoother} entries where $s$ requires; fill missing schemes from templates
+\EndIf
+\State attach fixed scaffold (mesh, \tcode{constant/}, \tcode{0/}); run \tcode{foamRun}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig6_repair.pdf}
+\caption{Repair-cascade composition per condition. Lower segments are cases recovered by compatibility-only fixes (\tcode{wallDist}, \tcode{PIMPLE}); the next segment adds cases rescued by content repair; the remainder are unrepairable. Completion rates are annotated above each bar.}
+\label{fig:repair}
+\end{figure}
+
+\paragraph{Results.} Repair recovers execution where raw fails completely (Table~\ref{tab:funnel}, lower rows; Fig.~\ref{fig:repair}). Compatibility-only fixes yield 18 completions (FS-Base 8/15, FS-PACD 10/15); full repair yields 28 (ZS-PACD 2/11, FS-Base 14/15 $=$ 93\%, FS-PACD 12/15). Of the 28 completed cases, \textbf{18 (64\%)} need only compatibility fixes: the model's content is correct but written for the wrong API version; the remaining 10 (36\%) require content repair, reflecting genuine generation errors. The cascade is non-degrading: because the protocols are nested and the scaffold is constant, a case that completes under a lower protocol completes under every higher one, so ``no case was degraded'' is auditable. Attribution is clean: raw$\to$compatibility rescues $+18$ completions (McNemar $p<0.0001$) and compatibility$\to$full a further $+10$ ($p{=}0.002$). PACD, whose entire measurable effect lives in the static layer, produces no raw completions and only 2 under full repair: it brings outputs closer to the repair boundary but does not bridge the schema gap.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why static evaluation fails.} Static evaluators, including our physics-aware variant, check whether the right keywords and structures are \emph{present}. Execution requires that \emph{every} sub-dictionary, scheme name, and solver block match the exact expectations of the running solver version. The two dominant failures, \tcode{wallDist} and unified \tcode{PIMPLE}, are version-specific schema changes, not physics errors, and no static rule anticipated them. The evidence reveals three quality layers with different dominant failure modes: a \emph{formatting} layer (few-shot prompting fixes markdown/YAML/missing-block errors, $+51$\,pp structural), a \emph{physics} layer (the heuristic checker exposes $\sim$25\,pp of domain errors), and a \emph{schema} layer (version-specific requirements that cause universal execution failure). Interventions effective at one layer do not address deeper layers: few-shot prompting and PACD both improve static quality without producing a single executable raw output.
+
+\paragraph{Beyond OpenFOAM.} Any scientific-computing framework that evolves its configuration schema across versions creates the same trap: models trained on older documentation emit syntactically valid but version-incompatible configurations, and static evaluators built from domain knowledge rather than the solver's own parser miss the mismatch. The lesson is that evaluation of LLM-generated scientific configurations must include execution-based validation against the target software version, or at minimum parser-level checks against it.
+
+\paragraph{A case for hybrid architectures.} Our repair results show the gap is bridgeable with simple deterministic post-processing: 64\% of completions need only version-specific schema fixes and no content invention. This argues for a hybrid deployment architecture---LLM generation for the creative, physics-aware content, followed by a version-coupled deterministic layer for schema compliance---in which the strongest pathway, few-shot generation plus full repair (93\%), is a property of the pipeline, not of the model alone.
+
+% ============================================================
+\section{Limitations}
+\label{sec:limitations}
+
+Execution validation uses a stratified held-out subset of 15 prompts (44 cases), with the 0\% raw-execution finding carried by the two few-shot conditions ($n{=}15$ each, the highest-scoring outputs) and the zero-shot conditions ($n{=}3,11$) as smaller-sample support; full-benchmark execution is a direct extension. All scores derive from a single generation per (prompt, condition) with a fixed seed; we do not quantify sampling variance, and win/tie/loss-style comparisons are paired-direction summaries rather than variance-aware tests. The best-fixed-$\alpha$ and oracle figures are selected on the evaluation benchmark and are upper bounds; the only out-of-sample $\alpha$ evidence is the frozen-$\alpha$ transfer to Qwen, where the effect is small. Per-solver observations for families represented by one or two prompts are anecdotal. Both models are in the 7--8B range; results may differ at larger scale. The dominant failures and the repair harness are specific to OpenFOAM~v11's unified solver interface and would require re-engineering elsewhere. Finally, execution success measures solver completion on a synthetic mesh, not physical accuracy: a completed run may still produce non-physical solutions.
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether static evaluation can be trusted to judge LLM-generated OpenFOAM configurations, and found that it cannot: on a held-out subset of 15 prompts (44 cases), outputs scoring 96\% structural and 80\% parser acceptance achieve 0\% raw execution in OpenFOAM~v11, because two version-specific schema requirements (\tcode{wallDist} and unified \tcode{PIMPLE}) that no static evaluator anticipates account for over half of all failures. Because the gap is version drift rather than incompetence, a deterministic, version-aware repair cascade recovers it: 64\% of completions need only compatibility fixes, and few-shot generation plus repair reaches 93\% execution success. The broader takeaway is methodological---evaluation of LLM-generated scientific configurations must be execution-based, and reliable autonomous configuration is best built as generation followed by version-aware deterministic repair.
+
+\paragraph{Reproducibility.} The benchmark prompts, the generation and decoding code with fixed seeds, the structural and physics-aware evaluators, and the OpenFOAM execution and repair harness (\tcode{foam\_run.sh}; modes \tcode{raw}/\tcode{compat}/\tcode{repair}) are released, so that the full pipeline can be reproduced end to end.
+
+% ============================================================
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

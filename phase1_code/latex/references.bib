@@ -1,0 +1,153 @@
+% References for PACD OpenFOAM paper
+% Corrected per bibliography_audit.md: arXiv-only entries that have a
+% peer-reviewed version now cite that venue; arXiv technical reports are
+% kept as arXiv. Citation keys are preserved to match \cite calls in main.tex.
+
+% ---- OpenFOAM core ----
+@inproceedings{jasak2007openfoam,
+  title={{OpenFOAM}: A {C++} library for complex physics simulations},
+  author={Jasak, Hrvoje and Jemcov, Aleksandar and Tukovic, Zeljko},
+  booktitle={International Workshop on Coupled Methods in Numerical Dynamics},
+  address={IUC Dubrovnik, Croatia},
+  pages={1--20},
+  year={2007}
+}
+
+@article{weller1998tensorial,
+  title={A tensorial approach to computational continuum mechanics using object-oriented techniques},
+  author={Weller, Henry G. and Tabor, Gavin and Jasak, Hrvoje and Fureby, Christer},
+  journal={Computers in Physics},
+  volume={12},
+  number={6},
+  pages={620--631},
+  year={1998},
+  publisher={AIP},
+  doi={10.1063/1.168744}
+}
+
+% ---- Code-generation LLMs ----
+@article{chen2021codex,
+  title={Evaluating large language models trained on code},
+  author={Chen, Mark and Tworek, Jerry and Jun, Heewoo and Yuan, Qiming and Pinto, Henrique Ponde de Oliveira and Kaplan, Jared and Edwards, Harri and Burda, Yuri and Joseph, Nicholas and Brockman, Greg and others},
+  journal={arXiv preprint arXiv:2107.03374},
+  year={2021}
+}
+
+@inproceedings{nijkamp2022codegen,
+  title={{CodeGen}: An open large language model for code with multi-turn program synthesis},
+  author={Nijkamp, Erik and Pang, Bo and Hayashi, Hiroaki and Tu, Lifu and Wang, Huan and Zhou, Yingbo and Savarese, Silvio and Xiong, Caiming},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2023}
+}
+
+@article{li2023starcoder,
+  title={{StarCoder}: may the source be with you!},
+  author={Li, Raymond and Ben Allal, Loubna and Zi, Yangtian and Muennighoff, Niklas and Kocetkov, Denis and Mou, Chenghao and Marone, Marc and Akiki, Christopher and Li, Jia and Chim, Jenny and others},
+  journal={Transactions on Machine Learning Research},
+  year={2023}
+}
+
+% ---- Contrastive decoding and controllable generation ----
+@inproceedings{li2022contrastive,
+  title={Contrastive decoding: Open-ended text generation as optimization},
+  author={Li, Xiang Lisa and Holtzman, Ari and Fried, Daniel and Liang, Percy and Eisner, Jason and Hashimoto, Tatsunori and Zettlemoyer, Luke and Lewis, Mike},
+  booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={12286--12312},
+  address={Toronto, Canada},
+  publisher={Association for Computational Linguistics},
+  year={2023},
+  doi={10.18653/v1/2023.acl-long.687}
+}
+
+@inproceedings{liu2021dexperts,
+  title={{DExperts}: Decoding-time controlled text generation with experts and anti-experts},
+  author={Liu, Alisa and Sap, Maarten and Lu, Ximing and Swayamdipta, Swabha and Bhagavatula, Chandra and Smith, Noah A. and Choi, Yejin},
+  booktitle={Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)},
+  pages={6691--6706},
+  address={Online},
+  publisher={Association for Computational Linguistics},
+  year={2021},
+  doi={10.18653/v1/2021.acl-long.522}
+}
+
+@inproceedings{liu2024tuning,
+  title={Tuning language models by proxy},
+  author={Liu, Alisa and Han, Xiaochuang and Wang, Yizhong and Tsvetkov, Yulia and Choi, Yejin and Smith, Noah A.},
+  booktitle={First Conference on Language Modeling (COLM)},
+  year={2024}
+}
+
+% ---- Instruction-tuned / foundation models ----
+@article{touvron2023llama,
+  title={Llama 2: Open foundation and fine-tuned chat models},
+  author={Touvron, Hugo and Martin, Louis and Stone, Kevin and Albert, Peter and Almahairi, Amjad and Babaei, Yasmine and Bashlykov, Nikolay and Batra, Soumya and Bhargava, Prajjwal and Bhosale, Shruti and others},
+  journal={arXiv preprint arXiv:2307.09288},
+  year={2023}
+}
+
+@article{grattafiori2024llama3,
+  title={The {Llama 3} herd of models},
+  author={Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhinav and Kadian, Abhishek and Al-Dahle, Ahmad and Letman, Aiesha and Mathur, Akhil and Schelten, Alan and Yang, Amy and Fan, Angela and others},
+  journal={arXiv preprint arXiv:2407.21783},
+  year={2024}
+}
+
+@article{hui2024qwen25coder,
+  title={{Qwen2.5-Coder} technical report},
+  author={Hui, Binyuan and Yang, Jian and Cui, Zeyu and Yang, Jiaxi and Liu, Dayiheng and Zhang, Lei and Liu, Tianyu and Zhang, Jiajun and Yu, Bowen and Lu, Keming and Dang, Kai and others},
+  journal={arXiv preprint arXiv:2409.12186},
+  year={2024}
+}
+
+@inproceedings{dettmers2023qlora,
+  title={{QLoRA}: Efficient finetuning of quantized {LLMs}},
+  author={Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={36},
+  year={2023}
+}
+
+% ---- Program synthesis / scientific ML ----
+@article{austin2021program,
+  title={Program synthesis with large language models},
+  author={Austin, Jacob and Odena, Augustus and Nye, Maxwell and Bosma, Maarten and Michalewski, Henryk and Dohan, David and Jiang, Ellen and Cai, Carrie and Terry, Michael and Le, Quoc and Sutton, Charles},
+  journal={arXiv preprint arXiv:2108.07732},
+  year={2021}
+}
+
+@article{drori2022neural,
+  title={A neural network solves, explains, and generates university math problems by program synthesis and few-shot learning at human level},
+  author={Drori, Iddo and Zhang, Sarah and Shuttleworth, Reece and Tang, Leonard and Lu, Albert and Ke, Elizabeth and Liu, Kevin and Chen, Linda and Tran, Sunny and Cheng, Newman and others},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={119},
+  number={32},
+  pages={e2123433119},
+  year={2022},
+  doi={10.1073/pnas.2123433119}
+}
+
+@inproceedings{brandstetter2022message,
+  title={Message passing neural {PDE} solvers},
+  author={Brandstetter, Johannes and Worrall, Daniel E. and Welling, Max},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2022}
+}
+
+% ---- OpenFOAM v11 (target solver version) ----
+@misc{openfoam2023v11,
+  title={{OpenFOAM} 11 released},
+  author={{The OpenFOAM Foundation}},
+  howpublished={\url{https://openfoam.org/release/11/}},
+  month=jul,
+  year={2023},
+  note={OpenFOAM Foundation version~11, introducing the modular \texttt{foamRun} solver dispatcher}
+}
+
+@manual{openfoam2023v11guide,
+  title={{OpenFOAM} v11 User Guide},
+  author={Greenshields, Chris},
+  organization={The OpenFOAM Foundation / CFD Direct},
+  month=jul,
+  year={2023},
+  note={\url{https://doc.cfd.direct/openfoam/user-guide-v11/}; documents the unified \texttt{PIMPLE} pressure-velocity coupling and modular solver architecture}
+}

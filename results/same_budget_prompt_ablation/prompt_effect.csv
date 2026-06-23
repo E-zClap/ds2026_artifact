@@ -1,0 +1,13 @@
+model_pair,decoding,metric,delta_2shot_minus_0shot,delta_4shot_minus_2shot,delta_4shot_minus_0shot
+llama,base,v1_structural,52.07,0.15,52.23
+llama,base,v2_structural,54.1,0.89,54.99
+llama,base,v2_physics,69.93,11.91,81.84
+llama,pacd,v1_structural,38.55,0.4,38.95
+llama,pacd,v2_structural,39.46,1.52,40.98
+llama,pacd,v2_physics,50.03,13.54,63.57
+qwen_coder,base,v1_structural,29.3,0.1,29.4
+qwen_coder,base,v2_structural,30.97,0.49,31.45
+qwen_coder,base,v2_physics,34.58,13.27,47.85
+qwen_coder,pacd,v1_structural,26.93,-0.29,26.64
+qwen_coder,pacd,v2_structural,28.24,0.16,28.4
+qwen_coder,pacd,v2_physics,32.62,11.81,44.43

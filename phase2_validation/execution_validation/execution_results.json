@@ -1,0 +1,457 @@
+[
+  {
+    "case": "p12_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p12_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p15_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantBoussinesqSimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p15_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantBoussinesqSimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p15_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantBoussinesqSimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p20_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p20_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p20_zs_pacd",
+    "parse_issues": [
+      "system/fvSchemes: brace imbalance (1/0)",
+      "missing system/fvSolution"
+    ],
+    "parse_ok": false,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p21_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p21_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p21_zs_base",
+    "parse_issues": [
+      "missing system/controlDict"
+    ],
+    "parse_ok": false,
+    "application": null,
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p21_zs_pacd",
+    "parse_issues": [
+      "system/controlDict: brace imbalance (13/12)",
+      "missing system/fvSchemes",
+      "missing system/fvSolution"
+    ],
+    "parse_ok": false,
+    "application": null,
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p22_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p22_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p2_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p2_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p2_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "simpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p30_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p30_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p30_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFOAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p31_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "rhoCentralFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p31_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "rhoCentralFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p31_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "rhoSimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p34_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p34_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p34_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "buoyantPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p37_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "compressibleInterFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p37_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "compressibleInterFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p37_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": null,
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p43_fs_base",
+    "parse_issues": [
+      "system/fvSolution: brace imbalance (19/18)"
+    ],
+    "parse_ok": false,
+    "application": "rhoPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p43_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "rhoPimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p44_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interPhaseChangeFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p44_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interPhaseChangeFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p4_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p4_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoAM",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p4_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "interFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p7_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "simpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p7_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "simpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p7_zs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "simpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p7_zs_pacd",
+    "parse_issues": [
+      "system/controlDict: brace imbalance (6/5)",
+      "system/fvSchemes: brace imbalance (6/5)",
+      "system/fvSolution: brace imbalance (7/6)"
+    ],
+    "parse_ok": false,
+    "application": null,
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p9_fs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p9_fs_fine",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p9_zs_base",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  },
+  {
+    "case": "p9_zs_pacd",
+    "parse_issues": [],
+    "parse_ok": true,
+    "application": "pimpleFoam",
+    "mesh_ok": null,
+    "run_ok": null,
+    "convergence": null,
+    "runtime_s": null
+  }
+]
